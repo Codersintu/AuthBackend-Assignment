@@ -66,3 +66,15 @@ Create .env file in root:
 ▶️ Run Server
 npm run dev
 
+
+
+## Scalability Notes
+
+- Modular structure (routes/controllers/services)
+- Stateless JWT auth
+- Can add Redis caching
+- Can split into microservices
+- Docker for easy deployment
+- Load balancing possible
+- DB indexing for performance
+
