@@ -4,11 +4,13 @@ import DB from "./dbConnect.js"
 import authRouter from "./router/auth.router.js"
 import cors from "cors";
 import todoRouter from "./router/todo.router.js";
+import cookieParser from "cookie-parser";
 const app = express()
 app.use(express.json())
+app.use(cookieParser());
 
 DB();// db connected
-app.use(cors({ origin: "http://localhost:3000" }))
+app.use(cors({ origin: "http://localhost:3000",credentials: true, }))
 app.get("/", (req, res) => {
   res.send("API is running")
 })

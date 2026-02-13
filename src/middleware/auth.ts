@@ -1,34 +1,38 @@
-
 import type { NextFunction, Request, Response } from "express";
-import jwt from "jsonwebtoken"
+import jwt from "jsonwebtoken";
 
 declare global {
-    namespace Express {
-        interface Request {
-            userId: string;
-        }
+  namespace Express {
+    interface Request {
+      userId: string;
+      role: string;
     }
+  }
 }
 
-export const userMiddleware = async (req: Request, res: Response, next: NextFunction) => {
-    try {
-        const authHeader = req.headers.authorization;
-        if (!authHeader) {
-            res.status(401).json({ message: "u are not loged In" })
-            return;
-        }
-        const decodes = await jwt.verify(authHeader, process.env.JWT_SECRET || "") as { userId: string } | undefined
-        console.log(decodes)
-        if (!decodes) {
-            res.status(401).json({ message: "u are  not loged In" })
-            return;
-        }
-        req.userId = decodes.userId;
-        console.log("userId", req.userId);
-        next()
+export const userMiddleware = (
+  req: Request,
+  res: Response,
+  next: NextFunction
+) => {
+  try {
+    const token = req.cookies.token; 
 
-    } catch (error) {
-        console.log(error);
-        return res.status(500).json({ message: "Internal server error" })
+    if (!token) {
+      return res.status(401).json({ message: "Not logged in" });
     }
-}
+
+    const decoded = jwt.verify(
+      token,
+      process.env.JWT_SECRET || ""
+    ) as { userId: string; role: string };
+
+    req.userId = decoded.userId;
+    req.role = decoded.role;
+
+    next();
+  } catch (error) {
+    console.error(error);
+    return res.status(401).json({ message: "Invalid token" });
+  }
+};

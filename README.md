@@ -10,7 +10,7 @@ Includes:
 - Role-based access (user/admin)
 - Type-safe models
 - Clean folder structure
-
+- CRUD operation
 ---
 
 ## 🚀 Tech Stack
